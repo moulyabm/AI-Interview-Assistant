@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI Interview Assistant</h1>
+
+    <form method="POST">
+
+        <label><b>Enter Job Role</b></label>
+
+        <input
+            type="text"
+            name="role"
+            placeholder="Example: Software Engineer, Data Analyst, AI Engineer"
+            required
+        >
+
+        <button type="submit">
+            Generate Interview Questions
+        </button>
+
+    </form>
+
+    {% if questions %}
+
+    <hr>
+
+    <h2>Generated Interview Questions</h2>
+
+    <pre>{{ questions }}</pre>
+
+    <h3>Answer Any Question</h3>
+
+    <form action="/evaluate" method="POST">
+
+        <label><b>Question</b></label>
+
+        <textarea
+            name="question"
+            placeholder="Paste one generated question here"
+            required
+        ></textarea>
+
+        <label><b>Your Answer</b></label>
+
+        <textarea
+            name="answer"
+            placeholder="Type your answer here"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Evaluate My Answer
+        </button>
+
+    </form>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
